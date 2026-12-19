@@ -1,0 +1,1 @@
+{'frames': 841, 'in_view_pct': 90.36860879904876, 'mean_dist_mm': 6.708463447944568, 'max_after_settle_mm': nan, 'settle_s': None, 'max_after_3s_mm': 13.081984351446257, 'max_tilt_deg': 3.241534585825141, 'mode': 'free', 'gains': {'kp': 0.08, 'kd': 0.05, 'ki': 0.04}, 'clamped': 0}

@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.csv
+*.log
+*.tar.gz
+*_backups/
+backups/
+*.bak
+*.letters_tmp
+.venv/
+venv/
+mjmodel.xml
+mjmodel.mjb
+MJMODEL.TXT
+MJDATA.TXT

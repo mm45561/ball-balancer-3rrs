@@ -1,0 +1,87 @@
+# Ball balancer configuration. All pulse widths are in microseconds.
+
+pca9685:
+  bus: 1
+  address: 0x40
+  frequency_hz: 50
+
+# Hard ceiling while the rods are on and the camera sits in the middle of the base.
+# 111 us is about 10 degrees at 11.11 us per degree. The driver won't load limits
+# wider than neutral +/- this. Raise it only on the user's explicit request.
+#
+# max_trim_us is how far a saved neutral may sit from the 1500 us servo centre, also
+# about 10 degrees. An arm further off than this needs its horn re-seated instead.
+safety:
+  max_offset_us: 222
+  max_trim_us: 111
+
+# DSSERVO DS3218MG on channels 4 (back), 5 (left) and 6 (right). Channel 7 is empty.
+# Voltage and pulse range are unverified, so stay conservative.
+#
+# min_us / max_us are the range cleared for use so far. The driver refuses
+# anything outside them. Widen them only after a sweep is confirmed free of
+# binding and contact with the camera, never past the ceiling above.
+servos:
+  4: {neutral_us: 1498, min_us: 1276, max_us: 1720}
+  5: {neutral_us: 1498, min_us: 1276, max_us: 1720}
+  6: {neutral_us: 1498, min_us: 1276, max_us: 1720}
+
+servo_test:
+  rate_us_per_s: 11.1   # about 1 degree per second
+
+# Plate tilt to servo pulses, solved from the design geometry in kinematics.py. About 0.61 degrees
+# of plate tilt per servo degree near level, 0.60 at 3 degrees. x is towards the right and y towards the
+# front, from the plate centre. direction is 1 if a longer pulse raises that side of the plate, or -1 if
+# it lowers it, and is NOT proven. The demo refuses null. us_per_servo_deg assumes 500-2500 us is
+# 180 degrees, unverified. The design lists legs at 90/210/330 degrees. The arm positions below are
+# the ones seen on the hardware, which is the same layout turned 180 degrees.
+kinematics:
+  geometry:
+    shaft_radius_mm: 40.0
+    arm_mm: 45.0
+    link_mm: 74.0
+    plate_radius_mm: 71.39
+    home_arm_deg: 23.13
+    plate_height_mm: 91.0
+  us_per_servo_deg: 11.11
+  arms:
+    4: {x: 0.0, y: -1.0, direction: 1}     # back
+    5: {x: -0.866, y: 0.5, direction: 1}   # left
+    6: {x: 0.866, y: 0.5, direction: 1}    # right
+
+# Full-view sensor mode, about 56 fps, scaled to 640x360. The 120 fps mode crops the plate too much.
+camera:
+  width: 640
+  height: 360
+  sensor_size: [2304, 1296]
+  fps: 56
+  lens_position: 8.0
+  exposure_us: 4000
+  analogue_gain: 8.0
+
+# In the 640x360 image. px_per_mm comes from the 25 mm ball, +/- 4%. The circle is the printed
+# ring's opening, measured on a still taken at 10:34 on Nov 1.
+detector:
+  hsv_lower: [160, 150, 50]
+  hsv_upper: [178, 255, 255]
+  plate_center_px: [338, 233]
+  plate_radius_px: 219.5
+  px_per_mm: 4.585
+  min_area_px: 300
+  # Direction of plate +x (right) in the image, anticlockwise from image right. Fitted on Nov 2 to
+  # the ball held above each arm. Not exact: channel errors are about +6, -1 and -5 deg.
+  plate_x_angle_deg: 57
+  min_circularity: 0.6
+  max_radius_px: 70     # the ball on the plate is about 56 px
+
+# Two PID loops, output in degrees of plate tilt, input in mm from the plate centre.
+# First guesses, checked only on a simulated ball. max_tilt_deg is the hard limit for balance.py.
+control:
+  kp: 0.05
+  ki: 0.0
+  kd: 0.03
+  derivative_tau_s: 0.06
+  integral_limit_deg: 1.0
+  max_tilt_deg: 10.0
+  slew_deg_per_s: 20.0
+  ball_lost_s: 0.3
