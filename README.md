@@ -95,7 +95,7 @@ Each leg is a two-link arm in its own vertical plane. The steps from the command
 2. Place the three ball joints, keeping each one in its leg's plane.
 3. Solve each leg in closed form:
 
-$$\theta = \operatorname{atan2}(z,\Delta) - \arccos\!\left(\frac{K}{D}\right), \qquad K = \frac{\Delta^2 + z^2 + L_1^2 - L_2^2}{2L_1}, \quad D = \sqrt{\Delta^2 + z^2}$$
+$$\theta = \mathrm{atan2}(z,\Delta) - \arccos\!\left(\frac{K}{D}\right), \qquad K = \frac{\Delta^2 + z^2 + L_1^2 - L_2^2}{2L_1}, \quad D = \sqrt{\Delta^2 + z^2}$$
 
 As a rule of thumb, one degree of plate tilt needs about **1.63°** on the servo in line with the tilt (≈ 18 µs of pulse width). The full derivation is in [docs/TECHNICAL_NOTES.md](docs/TECHNICAL_NOTES.md).
 
