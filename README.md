@@ -107,8 +107,10 @@ As a rule of thumb, one degree of plate tilt needs about **1.63°** on the servo
 - **Validation:** the twin's kinematics match the analytic solution within 0.003°. A hollow ball on a 3° slope accelerates at 0.98 of the theoretical value.
 - **Live shadow:** the robot sends each frame over one-way UDP, and the twin reproduces the plate pose and the ball position. Sending does not change the controller's output; this was verified over 2000 steps.
 
----
+<p align="center"><img src="media/twin_viewer.jpg" width="780" alt="MuJoCo viewer: the twin balancing the ball, with the terminal log"></p>
 
+<p align="center"><i>The twin running in the MuJoCo viewer: the robot's control code balances the simulated ball, and the terminal logs the distance from the centre every second (about 2–3 mm), followed by two automatic 180 mm/s pushes.</i></p>
+---
 ## Results (real robot)
 
 Final configuration, from 12 interleaved runs:
